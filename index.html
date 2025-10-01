@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bravinya Mahindan</title>
+    <link rel="icon" type="image/png" href="DP.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Basic Setup & Variables --- */
+        :root {
+            --primary-color: #004d99; /* Deep Blue, often associated with science/tech */
+            --secondary-color: #343a40; /* Dark gray for text */
+            --background-color: #f8f9fa; /* Light gray for background */
+            --card-background: #ffffff; /* White for cards */
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        /* --- Reusable Components --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+        
+        .section-title-underline {
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0 auto 40px auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            /* Added animation transition for hover */
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3; 
+            /* Hover animation effect */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* --- Header & Navigation --- */
+        .navbar {
+            background: var(--card-background);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            /* Base height and smooth transition for header changes */
+            height: 70px;
+            transition: padding 0.4s ease, background-color 0.4s ease;
+        }
+        
+        /* SCROLL-TRIGGERED: Header Transformation */
+        .navbar-transformed {
+            padding: 0.5rem 0;
+            height: 70px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            /* Hide the small profile info initially */
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s ease;
+        }
+        
+        /* SCROLL-TRIGGERED: Reveal Profile in Nav */
+        .navbar-transformed .nav-logo {
+            /* Reveal and move the small profile name into place */
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Profile in Nav Bar (New element structure) */
+        .profile-in-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-in-nav .small-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 400;
+            /* Added animation transition for hover */
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            /* Hover animation effect */
+            transform: translateY(-1px);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80vh;
+            padding-top: 50px; 
+            /* Ensure smooth transition for hero content when scrolling */
+            transition: all 0.5s ease-out;
+            position: relative;
+        }
+        
+        /* SCROLL-TRIGGERED: Hero Content Hides */
+        .hero-transformed {
+            opacity: 0;
+            transform: translateY(-50px);
+            pointer-events: none;
+            height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 6px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .hero-links a {
+            margin: 0 10px;
+        }
+
+        /* --- About Me Section (Now Objectives) --- */
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- Education & Experience Sections Styling --- */
+        .timeline-item {
+            background: var(--card-background);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            /* Added animation transition for hover */
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            /* Hover animation effect */
+            transform: translateY(-4px); /* Noticeable lift on hover */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Enhanced shadow */
+        }
+
+        .timeline-item h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .timeline-item h3 span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--secondary-color);
+        }
+        
+        .timeline-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .education-list h4 {
+            font-size: 1.1rem;
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+
+        /* --- Skills Section --- */
+        .skills-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .skills-container h3 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 30px;
+        }
+        
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .skill-item {
+            background: var(--card-background);
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-weight: 500;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            /* Added animation transition for hover */
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+             /* Hover animation effect */
+            transform: scale(1.05);
+            background-color: var(--primary-color);
+            color: var(--card-background);
+        }
+
+        /* --- Contact Section --- */
+        #contact-section { 
+            text-align: center;
+        }
+        
+        #contact-section .contact-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        
+        #contact-section .contact-details span {
+            display: block;
+        }
+        
+        #contact-section .contact-details i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- SCROLL REVEAL ANIMATION (Sections below hero) --- */
+        .scroll-reveal {
+            opacity: 0; 
+            transform: translateY(30px); /* Start slightly below final position */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition-delay: 0.1s; /* Slight delay for a smoother feel */
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .navbar-transformed .nav-logo {
+                font-size: 1.3rem;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="main-navbar">
+        <div class="container">
+            <a href="#hero" class="nav-logo">
+                <span class="profile-in-nav">
+                    <img src="DP.jpg" alt="Bravinya Profile" class="small-img">
+                    BRAVINYA MAHINDAN
+                </span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#about">Objectives</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact-section">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="scroll-reveal">
+            <div class="container">
+                <div class="hero-content">
+                    <img src="DP.jpg" alt="Bravinya Mahindan Profile Picture" class="hero-img">
+                    
+                    <h1>BRAVINYA MAHINDAN</h1>
+                    <p>
+                        B.Sc. (Hons) in Biotechnology (2025 - Still) | Aspiring Research Assistant
+                    </p>
+                    <div class="hero-links">
+                         <a href="resume.pdf" class="btn" target="_blank"><i class="fas fa-download"></i> Download CV</a>
+                         <a href="#contact-section" class="btn"><i class="fas fa-envelope"></i> Contact Me</a>
+                         <a href="https://www.linkedin.com/in/bravinya-mahindan-59a695380/" class="btn" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="scroll-reveal">
+            <div class="container">
+                <h2>Objectives</h2>
+                <div class="section-title-underline"></div>
+                <p>
+                    Motivated and detail-oriented individual with a strong academic background, seeking a part-time Research Assistant/Helper position at the Faculty of Medicine, University of Colombo. Dedicated to supporting research projects, laboratory operations, and administrative work while developing valuable hands-on experience in an academic and scientific setting.
+                </p>
+            </div>
+        </section>
+        
+        <section id="education" class="scroll-reveal" style="background-color: var(--card-background);">
+            <div class="container timeline-list">
+                <h2>Educational Qualifications</h2>
+                <div class="section-title-underline"></div>
+                
+                <div class="timeline-item">
+                    <h3>B.Sc. (Hons) in Biotechnology <span>(2025 - Still) </span></h3>
+                    <p><strong>Sri Lanka Institute of Information Technology (SLIIT)</strong> </p>
+                </div>
+
+                
+                <div class="timeline-item">
+                    <h3>G.C.E Advanced Level <span>(2021 - 2024) </span></h3>
+                    <p><strong>J/Vembadi Girls' High School</strong> </p>
+                    <ul>
+                        <li>Chemistry - C (Credit pass)</li>
+                        <li>Biology - S (Ordinary pass)</li>
+                        <li>Physics - S (Ordinary pass)</li>
+                        <li>English - A (Distinction)</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>G.C.E Ordinary Level <span>(2020 - 2021) </span></h3>
+                     <p><strong>J/Vembadi Girls' High School</strong> </p>
+                    <li>Result: 7A 2B</li>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="scroll-reveal">
+            <div class="container timeline-list">
+                <h2>Work Experience</h2>
+                <div class="section-title-underline"></div>
+                
+                <div class="timeline-item">
+                    <h3>Laboratory Technician <span>(Volunteer) 2024 - 2025</span></h3>
+                    <p><strong>J/ Vembadi Girls' High School</strong></p>
+                    <ul>
+                        <li>Supported various research projects by preparing samples and maintaining laboratory cleanliness.</li>
+                        <li>Worked on cell culture techniques and aided in routine maintenance of laboratory equipment.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="skills" class="scroll-reveal" style="background-color: var(--card-background);">
+            <div class="container skills-container">
+                <h2>Skills & Expertise</h2>
+                <div class="section-title-underline"></div>
+                
+                <h3>Expertise</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Microscopy</div>
+                    <div class="skill-item">Cell culture</div>
+                </div>
+
+                <h3>Key Skills (Self-Assessment)</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Research (75%)</div>
+                    <div class="skill-item">Project Management (80%)</div>
+                </div>
+                
+                <h3>Soft Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Leadership</div>
+                    <div class="skill-item">Time management</div>
+                    <div class="skill-item">Critical thinking</div>
+                </div>
+                
+                <h3>Language Proficiency</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">Tamil (100%)</div>
+                    <div class="skill-item">English (98%)</div>
+                    <div class="skill-item">Sinhala (30%)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="scroll-reveal">
+            <div class="container timeline-list">
+                <h2>Achievements & Leadership</h2>
+                <div class="section-title-underline"></div>
+                
+                <div class="timeline-item">
+                    <h3>Student Council Leadership at J/ Vembadi Girls' High School  </h3>
+                    <ul>
+                        <li>Secretary in student council (2023)</li>
+                        <li>Prefect in student council (2020, 2022)</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Sports Achievement <span>2022 </span></h3>
+                    <li>3rd place in National level weightlifting.</li>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>English Union Treasurer <span>2023 </span></h3>
+                    <li>Treasurer in English Union at J/Vembadi Girls' High School.</li>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="scroll-reveal" style="background-color: var(--card-background);">
+            <div class="container">
+                <h2>Contact</h2>
+                <div class="section-title-underline"></div>
+                
+                <p>Please feel free to reach out regarding the part-time Research Assistant/Helper position or any related academic opportunities.</p>
+                
+                <div class="contact-details">
+                    <span><i class="fas fa-envelope"></i> Email Address: <a href="mailto:bravinya2005@gmail.com">bravinya2005@gmail.com</a></span>
+                    <span><i class="fas fa-phone"></i> Phone: 0768079209</span>
+                    <span><i class="fas fa-map-marker-alt"></i><a href="https://maps.app.goo.gl/se4JnjRZ2v2mDHA77"> Address: 21/1, Karuvapulam Lane, Kokuvil east, Kokuvil.</a></span>
+                </div>
+                
+                <a href="mailto:bravinya2005@gmail.com" class="btn btn-primary">Send Email</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="scroll-reveal">
+        <div class="container">
+            <p>&copy; 2025 Bravinya Mahindan. Built from the provided CV information.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('main-navbar');
+            const heroSection = document.getElementById('hero');
+            
+            // 1. Intersection Observer for the HERO TRANSFORMATION
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // When hero is visible, reset the header and show large hero content
+                        navbar.classList.remove('navbar-transformed');
+                        heroSection.classList.remove('hero-transformed');
+                    } else {
+                        // When hero scrolls out of view, transform the header and hide large hero content
+                        navbar.classList.add('navbar-transformed');
+                        heroSection.classList.add('hero-transformed');
+                    }
+                });
+            }, {
+                root: null,
+                // Triggers when the hero section leaves the top of the viewport
+                rootMargin: '-10px 0px 0px 0px', 
+                threshold: 0
+            });
+
+            // Start observing the hero section for the main transition
+            heroObserver.observe(heroSection);
+            
+            // 2. Intersection Observer for ALL SECTION FADE/SLIDE (The scroll-reveal effect)
+            const sectionObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, sectionObserverOptions);
+
+            // Select all elements with the 'scroll-reveal' class (including hero and footer)
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+            scrollRevealElements.forEach(el => sectionObserver.observe(el));
+        });
+    </script>
+
+</body>
+</html>
